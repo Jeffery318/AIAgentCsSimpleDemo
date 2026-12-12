@@ -45,11 +45,9 @@ public partial class MainWindow : Window
 
         if (e.KeyModifiers.HasFlag(KeyModifiers.Shift))
         {
-            // Shift + Enter：交給 TextBox 預設換行
             return;
         }
 
-        // Enter：阻止預設換行
         e.Handled = true;
 
         if (DataContext is MainViewModel vm)

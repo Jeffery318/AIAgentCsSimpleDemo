@@ -7,6 +7,7 @@ using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Threading.Tasks;
 
 namespace AIChatDesktop.ViewModels;
@@ -54,31 +55,35 @@ public partial class MainViewModel : ViewModelBase
         IsChatTurnComplete = false;
         string msg = UserMessage;
         UserMessage = string.Empty;
-        ChatTurnMessage chat = new ChatTurnMessage() 
+        ChatTurnMessage chatTurnMsg = new ChatTurnMessage() 
         {
             UserMessage = msg
         };
 
-        ChatTurnMessages.Add(chat);
+        ChatTurnMessages.Add(chatTurnMsg);
         ScrollToBottom?.Invoke();
 
         _session ??= await _aiAgent!.CreateSessionAsync();
 
         int idx = 0;
+        chatTurnMsg.AIStringBuilder.Append("思考中...");
         await foreach (var update in _aiAgent.RunStreamingAsync(msg, _session))
         {
-            if (update.Text is not null)
+            if (!string.IsNullOrEmpty(update.Text))
             {
-                chat.AIStringBuilder.Append(update.Text);
+                if(idx == 0)
+                    chatTurnMsg.AIStringBuilder.Clear();
+                
+                chatTurnMsg.AIStringBuilder.Append(update.Text);
                 idx++;
             }
 
-            if (idx % 100 == 0)
+            if (idx > 0 && idx % 100 == 0)
             {
                 ScrollToBottom?.Invoke();
             }
         }
-        chat.AIStringBuilder.AppendLine();
+        chatTurnMsg.AIStringBuilder.AppendLine();
         IsChatTurnComplete = true;
     }
 }

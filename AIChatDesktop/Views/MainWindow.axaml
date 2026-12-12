@@ -25,12 +25,12 @@
                     <Border Background="rgba(255, 255, 255, 0.1)"
                             CornerRadius="5"
                             HorizontalAlignment="Left">
-                        <TextBlock FontSize="18"
-                                    Margin="25, 15, 25, 15"
-                                    Text="歡迎使用AI聊天機器人，請輸入訊息開始對話！" />
+                        <SelectableTextBlock FontSize="18"
+                                             Margin="25, 15, 25, 15"                            
+                                             Text="歡迎使用AI聊天機器人，請輸入訊息開始對話！" />
                     </Border>
                     <ItemsControl Grid.Row="0"
-                                    ItemsSource="{Binding ChatTurnMessages}">
+                                  ItemsSource="{Binding ChatTurnMessages}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <StackPanel Spacing="25" />
@@ -38,15 +38,15 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="local:ChatTurnMessage">
-                                <StackPanel Spacing="10">
+                                <StackPanel Spacing="25">
                                     <Border CornerRadius="5"
                                             Opacity="0"
                                             Background="rgba(255, 255, 255, 0.1)"
                                             HorizontalAlignment="Right"
                                             MaxWidth="800">
-                                        <TextBlock FontSize="18"
-                                                    Margin="25, 15, 25, 15"
-                                                    Text="{Binding UserMessage}"/>    
+                                        <SelectableTextBlock FontSize="18"
+                                                             Margin="25, 15, 25, 15"
+                                                             Text="{Binding UserMessage}"/>    
                                         <!--先往下移20 等等動畫補回來-->
                                         <Border.RenderTransform>
                                             <TranslateTransform X="0" Y="20"/>
