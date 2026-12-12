@@ -2,11 +2,12 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 
 namespace AIChatDesktop.Views;
 
 public partial class MainWindow : Window
-{ 
+{
     public MainWindow()
     {
         InitializeComponent();
@@ -23,9 +24,13 @@ public partial class MainWindow : Window
     {
         if (DataContext is MainViewModel vm)
         {
-            vm.MsgPanel = MessagePanel;
-            vm.Scroller = Scroller;
-            vm.OnLoad();
+            vm.ScrollToBottom = () =>
+            {
+                Dispatcher.UIThread.Post(() =>
+                {
+                    Scroller.ScrollToEnd();
+                });
+            };
         }
         base.OnLoaded(e);
     }
@@ -49,7 +54,8 @@ public partial class MainWindow : Window
 
         if (DataContext is MainViewModel vm)
         {
-            vm.SendMsgCommand.Execute(null);
+            if (vm.IsChatTurnComplete)
+                vm.SendMessageCommand.Execute(null);
         }
     }
 }
